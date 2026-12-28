@@ -9,7 +9,6 @@ export const ICONS = {
   calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
   goals: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6.5-10 4.5 6 3-4.5L21 19H3z"/><circle cx="15" cy="6" r="1.5"/></svg>',
   health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
-  finances: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M16 14h2"/></svg>',
   content: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
   vision: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
   dots: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
@@ -120,52 +119,6 @@ export function renderMountainSVG(progressPct = 0, timeKey = 'night', word = 'ب
 }
 
 // Animated Glass Savings Jar SVG
-export function renderSavingsJarSVG(current, target, currency) {
-  const pct = target > 0 ? Math.max(0, Math.min(100, Math.round((current / target) * 100))) : 0;
-  // Liquid y goes from 195 (empty) up to 62 (100% full)
-  const liquidY = 195 - (pct / 100) * 130;
-  return `
-    <div class="jar-wrap">
-      <svg viewBox="0 0 180 220" width="165" height="200" aria-label="قلک پس‌انداز">
-        <defs>
-          <clipPath id="jarClip">
-            <rect x="34" y="52" width="112" height="148" rx="28"/>
-          </clipPath>
-          <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4e80d6" stop-opacity="0.88"/>
-            <stop offset="100%" stop-color="#053699" stop-opacity="0.96"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Lid -->
-        <rect x="54" y="20" width="72" height="16" rx="6" fill="rgba(128,168,240,0.28)" stroke="rgba(157,184,232,0.5)" stroke-width="1.5"/>
-        <rect x="46" y="36" width="88" height="12" rx="5" fill="rgba(15,82,186,0.35)" stroke="rgba(157,184,232,0.45)" stroke-width="1.5"/>
-
-        <!-- Glass Body -->
-        <rect x="32" y="50" width="116" height="152" rx="30" fill="rgba(5,18,44,0.45)" stroke="rgba(157,184,232,0.38)" stroke-width="2"/>
-
-        <!-- Animated Liquid -->
-        <g clip-path="url(#jarClip)">
-          <g class="jar-wave-1">
-            <path d="M0,${liquidY} Q20,${liquidY - 8} 40,${liquidY} T80,${liquidY} T120,${liquidY} T160,${liquidY} T200,${liquidY} T240,${liquidY} L240,220 L0,220 Z" fill="url(#liquidGrad)"/>
-          </g>
-          <g class="jar-wave-2" opacity="0.55">
-            <path d="M0,${liquidY + 4} Q20,${liquidY + 11} 40,${liquidY + 4} T80,${liquidY + 4} T120,${liquidY + 4} T160,${liquidY + 4} T200,${liquidY + 4} T240,${liquidY + 4} L240,220 L0,220 Z" fill="#6ca0f0"/>
-          </g>
-        </g>
-
-        <!-- Glass reflection highlight -->
-        <path d="M46,68 L46,178" stroke="rgba(220,235,255,0.24)" stroke-width="4" stroke-linecap="round"/>
-
-        <!-- Percentage center label -->
-        <text x="90" y="132" text-anchor="middle" fill="#f3f7ff" font-size="24" font-weight="800" font-family="Vazirmatn, sans-serif">${toFaDigits(pct)}٪</text>
-      </svg>
-      <div class="tiny-text">${toFaDigits(Number(current || 0).toLocaleString('en-US'))} از ${toFaDigits(Number(target || 0).toLocaleString('en-US'))} ${currency}</div>
-    </div>
-  `;
-}
-
-// Smooth Sapphire Confetti Burst
 export function launchConfetti(reducedMotion = false) {
   if (reducedMotion) return;
   const canvas = document.getElementById('confetti-canvas');

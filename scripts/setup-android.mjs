@@ -110,17 +110,46 @@ if (fs.existsSync(manifestPath)) {
   fs.writeFileSync(manifestPath, xml, 'utf-8');
 }
 
-// 5. Patch styles.xml for pure black splash & system bars
+// 5. Standard Android splash: black background + app icon centered (no blank black screen)
+const splashXml = `<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/black" />
+    <item>
+        <bitmap android:gravity="center" android:src="@mipmap/ic_launcher_foreground" />
+    </item>
+</layer-list>
+`;
+fs.writeFileSync(path.join(drawableDir, 'splash.xml'), splashXml, 'utf-8');
+const drawablePortDir = path.join(androidRes, 'drawable-port');
+fs.mkdirSync(drawablePortDir, { recursive: true });
+fs.writeFileSync(path.join(drawablePortDir, 'splash.xml'), splashXml, 'utf-8');
+const drawableLandDir = path.join(androidRes, 'drawable-land');
+fs.mkdirSync(drawableLandDir, { recursive: true });
+fs.writeFileSync(path.join(drawableLandDir, 'splash.xml'), splashXml, 'utf-8');
+
 const stylesPath = path.join(valuesDir, 'styles.xml');
 if (fs.existsSync(stylesPath)) {
   let styles = fs.readFileSync(stylesPath, 'utf-8');
+  // Launch theme background = splash drawable (icon centered), other themes stay black
+  styles = styles.replace(
+    /(<style name="AppTheme\.NoActionBarLaunch"[^>]*>[\s\S]*?<item name="android:windowBackground">)[^<]*(<\/item>)/,
+    '$1@drawable/splash$2'
+  );
+  if (!styles.includes('AppTheme.NoActionBarLaunch')) {
+    styles = styles.replace('</resources>', `    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+    </style>
+</resources>`);
+  }
   if (!styles.includes('android:statusBarColor')) {
     styles = styles.replace(
       '</style>',
       `        <item name="android:statusBarColor">#000000</item>\n        <item name="android:navigationBarColor">#000000</item>\n        <item name="android:windowBackground">#000000</item>\n    </style>`
     );
-    fs.writeFileSync(stylesPath, styles, 'utf-8');
   }
+  fs.writeFileSync(stylesPath, styles, 'utf-8');
 }
 
-console.log('Android customization (custom icon, notification vector, RTL, dark theme, permissions) applied successfully!');
+console.log('Android customization (custom icon, splash with centered icon, notification vector, RTL, dark theme, permissions) applied successfully!');

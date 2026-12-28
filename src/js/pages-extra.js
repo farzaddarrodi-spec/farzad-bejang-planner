@@ -852,10 +852,6 @@ export function renderSettings(ctx) {
             </select>
           </div>
           <div>
-            <label class="field-label">واحد پول (بخش مالی)</label>
-            <input id="set-currency" class="input" value="${escapeHtml(state.profile.currency)}" />
-          </div>
-          <div>
             <label class="field-label">هدف آب روزانه (لیوان)</label>
             <input id="set-water" type="number" min="4" max="20" class="input" value="${state.profile.waterTarget}" />
           </div>
@@ -932,10 +928,6 @@ export function renderSettings(ctx) {
               <span class="tiny-text kpi-num">${state.appearance.sapphireColor}</span>
             </div>
           </div>
-          <div style="grid-column: 1 / -1">
-            <label class="field-label">شدت افکت شیشه‌ای (Glass Blur): <span class="kpi-num">${toFaDigits(state.appearance.glassBlur)}px</span></label>
-            <input id="set-glass-blur" type="range" min="0" max="30" value="${state.appearance.glassBlur}" style="width:100%; accent-color:var(--sapphire)" />
-          </div>
         </div>
       </section>
 
@@ -944,7 +936,7 @@ export function renderSettings(ctx) {
         <div class="card-head">
           <div>
             <h2 class="card-title">قفل امنیتی آفلاین (رمز ۴ رقمی)</h2>
-            <div class="tiny-text">برای محافظت از وقایع روزانه، بخش مالی یا کل اپلیکیشن</div>
+            <div class="tiny-text">برای محافظت از وقایع روزانه یا کل اپلیکیشن</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="chk-pin-enabled" ${state.security.pinEnabled ? 'checked' : ''} />
@@ -959,7 +951,7 @@ export function renderSettings(ctx) {
           <div>
             <label class="field-label">محدوده قفل</label>
             <select id="set-pin-scope" class="select">
-              <option value="private" ${state.security.pinScope === 'private' ? 'selected' : ''}>فقط بخش مالی و سال در نقطه‌ها (خاطره‌ها)</option>
+              <option value="private" ${state.security.pinScope === 'private' ? 'selected' : ''}>فقط سال در نقطه‌ها (خاطره‌ها)</option>
               <option value="all" ${state.security.pinScope === 'all' ? 'selected' : ''}>کل اپلیکیشن هنگام ورود</option>
             </select>
           </div>
@@ -1004,7 +996,6 @@ export function renderSettings(ctx) {
             <div class="row-gap">
               <button class="btn-ghost-sm csv-export-btn" data-csv="journal">CSV وقایع روز و حال روحی</button>
               <button class="btn-ghost-sm csv-export-btn" data-csv="tasks">CSV کارها</button>
-              <button class="btn-ghost-sm csv-export-btn" data-csv="finances">CSV تراکنش‌های مالی</button>
               <button class="btn-ghost-sm csv-export-btn" data-csv="health">CSV ورزش، خواب و مطالعه</button>
             </div>
           </div>
@@ -1034,7 +1025,6 @@ export function bindSettings(ctx) {
     state.profile.wordOfYear = document.getElementById('set-word').value.trim() || 'بجنگ';
     state.profile.timezone = document.getElementById('set-tz').value;
     state.profile.weekStart = document.getElementById('set-weekstart').value;
-    state.profile.currency = document.getElementById('set-currency').value.trim() || 'تومان';
     state.profile.waterTarget = Math.max(1, Number(document.getElementById('set-water').value) || 8);
     save(true);
     ctx.syncShellBranding();
@@ -1134,13 +1124,6 @@ export function bindSettings(ctx) {
   document.getElementById('set-color-sapphire')?.addEventListener('input', (e) => {
     state.appearance.sapphireColor = e.target.value;
     if (e.target.nextElementSibling) e.target.nextElementSibling.textContent = e.target.value;
-    applyAppearance();
-    save(false);
-  });
-  document.getElementById('set-glass-blur')?.addEventListener('input', (e) => {
-    state.appearance.glassBlur = Number(e.target.value);
-    const lbl = e.target.previousElementSibling?.querySelector('.kpi-num');
-    if (lbl) lbl.textContent = `${toFaDigits(state.appearance.glassBlur)}px`;
     applyAppearance();
     save(false);
   });

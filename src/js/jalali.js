@@ -23,11 +23,6 @@ export function toFaDigits(input) {
   return String(input).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
 }
 
-export function formatMoney(amount, currency = 'تومان') {
-  const num = Number(amount) || 0;
-  const formatted = Math.abs(num).toLocaleString('en-US');
-  return `${num < 0 ? '−' : ''}${toFaDigits(formatted)} ${currency}`;
-}
 
 // Breaks algorithm (verified accurate for 1300-1500+ Jalali, including 1403/1404/1405/1406/1407/1408)
 function div(a, b) { return ~~(a / b); }

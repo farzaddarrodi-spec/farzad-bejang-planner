@@ -18,14 +18,13 @@ import {
 import { loadState, saveState, ensureDay, uid } from './js/db.js';
 import { ICONS, launchConfetti } from './js/visuals.js';
 import {
-  syncNativeStatusBar, scheduleAllLocalNotifications, hapticTap, isNativeAndroid,
+  syncNativeStatusBar, scheduleAllLocalNotifications, hapticTap, isNativeAndroid, hideNativeSplash,
 } from './js/native.js';
 import {
   renderToday, bindToday,
   renderCalendar, bindCalendar,
   renderGoals, bindGoals,
   renderHealth, bindHealth,
-  renderFinances, bindFinances,
 } from './js/pages-core.js';
 import {
   renderContent, bindContent,
@@ -40,7 +39,6 @@ const PAGES = [
   { id: 'calendar', label: 'تقویم', icon: ICONS.calendar, render: renderCalendar, bind: bindCalendar },
   { id: 'goals', label: 'اهداف', icon: ICONS.goals, render: renderGoals, bind: bindGoals },
   { id: 'health', label: 'سلامت', icon: ICONS.health, render: renderHealth, bind: bindHealth },
-  { id: 'finances', label: 'مالی', icon: ICONS.finances, render: renderFinances, bind: bindFinances, private: true },
   { id: 'content', label: 'محتوا', icon: ICONS.content, render: renderContent, bind: bindContent },
   { id: 'vision', label: 'ویژن‌بورد', icon: ICONS.vision, render: renderVision, bind: bindVision },
   { id: 'dots', label: 'سال در نقطه‌ها', icon: ICONS.dots, render: renderDots, bind: bindDots, private: true },
@@ -48,7 +46,7 @@ const PAGES = [
   { id: 'settings', label: 'تنظیمات', icon: ICONS.settings, render: renderSettings, bind: bindSettings },
 ];
 
-const MOBILE_BOTTOM_IDS = ['today', 'calendar', 'goals', 'dots', 'finances'];
+const MOBILE_BOTTOM_IDS = ['today', 'calendar', 'goals', 'dots', 'health'];
 
 let state = null;
 let currentPage = 'today';
@@ -102,7 +100,6 @@ function applyAppearance() {
   html.setAttribute('data-reduced-motion', String(!!a.reducedMotion));
   html.style.setProperty('--primary', a.primaryColor || '#053699');
   html.style.setProperty('--sapphire', a.sapphireColor || '#0f52ba');
-  html.style.setProperty('--glass-blur', `${a.glassBlur ?? 18}px`);
 
   const now = getNow();
   html.setAttribute('data-time', getTimeOfDayKey(now.hour));
@@ -419,6 +416,12 @@ async function bootstrap() {
   } else {
     rerender();
   }
+  // Smooth splash exit once first frame is ready
+  requestAnimationFrame(() => setTimeout(() => {
+    const sp = document.getElementById('splash');
+    if (sp) { sp.classList.add('hide'); sp.style.opacity='0'; setTimeout(()=>sp.remove(), 500); }
+    hideNativeSplash();
+  }, 250));
 }
 
 bootstrap();

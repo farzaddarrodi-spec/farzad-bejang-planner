@@ -7,6 +7,7 @@ import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { StatusBar, Style } from '@capacitor/status-bar';
+import { SplashScreen } from '@capacitor/splash-screen';
 
 export function isNativeAndroid() {
   try {
@@ -126,4 +127,9 @@ export async function sendTestNotification(title = 'ثبت وقایع روز', b
     }
   }
   return { ok: true, message: `${title}: ${body}` };
+}
+
+export async function hideNativeSplash() {
+  if (!isNativeAndroid()) return;
+  try { await SplashScreen.hide({ fadeOutDuration: 350 }); } catch {}
 }

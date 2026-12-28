@@ -31,13 +31,13 @@ export function createDefaultState() {
       theme: 'dark', // 'dark' | 'light'
       primaryColor: '#053699',
       sapphireColor: '#0f52ba',
-      glassBlur: 18,
+      glassBlur: 0,
       reducedMotion: false,
     },
     security: {
       pinEnabled: false,
       pinCode: '',
-      pinScope: 'private', // 'all' | 'private' (journal & finances)
+      pinScope: 'private', // 'all' | 'private' (journal)
     },
     notifications: [
       {
@@ -331,11 +331,6 @@ export function exportDatasetCSV(state, type) {
           rows.push([iso, t.title, t.done ? 'انجام‌شده' : 'در انتظار', t.goalId || '']);
         });
       });
-  } else if (type === 'finances') {
-    rows.push(['تاریخ', 'نوع', 'دسته‌بندی', 'مبلغ', 'واحد پول', 'توضیح']);
-    state.finances.transactions.forEach((tx) => {
-      rows.push([tx.date, tx.type === 'income' ? 'درآمد' : 'هزینه', tx.category, tx.amount, state.profile.currency, tx.note || '']);
-    });
   } else if (type === 'health') {
     rows.push(['تاریخ', 'نوع ثبت', 'عنوان / کیفیت', 'مدت (دقیقه یا ساعت)', 'توضیح']);
     state.health.exercises.forEach((e) => rows.push([e.date, 'ورزش', e.type, e.minutes, e.note || '']));

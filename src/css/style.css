@@ -12,15 +12,15 @@
   --sapphire-mist: #9db8e8;
 
   /* Frosted Glass Surfaces */
-  --glass-blur: 18px;
-  --glass-bg: rgba(8, 14, 28, 0.58);
-  --glass-bg-hover: rgba(12, 22, 46, 0.72);
-  --glass-bg-strong: rgba(5, 10, 22, 0.84);
+  --glass-blur: 0px;
+  --glass-bg: #070D18;
+  --glass-bg-hover: #0A1220;
+  --glass-bg-strong: #050A14;
   --glass-border: rgba(128, 168, 240, 0.14);
   --glass-border-strong: rgba(128, 168, 240, 0.28);
-  --glass-highlight: inset 0 1px 0 rgba(205, 225, 255, 0.08);
-  --shadow-card: 0 14px 36px -16px rgba(0, 0, 0, 0.88), 0 0 0 1px var(--glass-border);
-  --shadow-glow: 0 10px 30px -10px rgba(5, 54, 153, 0.45);
+  --glass-highlight: inset 0 0 0 transparent;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.35);
+  --shadow-glow: 0 2px 8px rgba(5,54,153,0.25);
 
   /* Typography */
   --font-main: 'Vazirmatn', system-ui, -apple-system, sans-serif;
@@ -54,14 +54,14 @@
 html[data-theme="light"] {
   --bg-base: #eef2f8;
   --bg-elevated: #e4ebf5;
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-hover: rgba(255, 255, 255, 0.9);
-  --glass-bg-strong: rgba(248, 251, 255, 0.92);
+  --glass-bg: #ffffff;
+  --glass-bg-hover: #f4f7fc;
+  --glass-bg-strong: #f8fbff;
   --glass-border: rgba(5, 54, 153, 0.12);
   --glass-border-strong: rgba(5, 54, 153, 0.24);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-card: 0 12px 32px -14px rgba(5, 30, 82, 0.16), 0 0 0 1px var(--glass-border);
-  --shadow-glow: 0 10px 26px -10px rgba(5, 54, 153, 0.28);
+  --shadow-card: 0 2px 8px rgba(5,30,82,0.10);
+  --shadow-glow: 0 2px 8px rgba(5,54,153,0.18);
   --text-primary: #0b162c;
   --text-secondary: #3f5273;
   --text-muted: #6e80a0;
@@ -139,10 +139,9 @@ button, input, textarea, select {
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(95px);
   opacity: 0.42;
   transition: all 1.2s ease;
-  animation: driftOrb 22s ease-in-out infinite alternate;
+  
 }
 
 .orb-1 {
@@ -216,16 +215,12 @@ html[data-theme="dark"][data-time="evening"] .ambient-stars {
    ========================================================================== */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-card), var(--glass-highlight);
 }
 
 .card {
   background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-xl);
   padding: 20px;
@@ -316,7 +311,7 @@ html[data-theme="dark"][data-time="evening"] .ambient-stars {
   height: 40px;
   border-radius: 12px;
   border: 1px solid var(--glass-border-strong);
-  box-shadow: 0 6px 16px rgba(5, 54, 153, 0.35);
+  box-shadow: 0 2px 6px rgba(5,54,153,0.25);
 }
 
 .brand-name {
@@ -385,7 +380,7 @@ html[data-theme="dark"][data-time="evening"] .ambient-stars {
   background: linear-gradient(135deg, rgba(5, 54, 153, 0.42), rgba(15, 82, 186, 0.24));
   border-color: rgba(128, 168, 240, 0.3);
   color: var(--text-primary);
-  box-shadow: 0 8px 20px -10px rgba(5, 54, 153, 0.6);
+  box-shadow: 0 2px 8px rgba(5,54,153,0.3);
 }
 
 .nav-item.active svg {
@@ -1067,7 +1062,7 @@ html[data-theme="light"] .vision-canvas {
   border-radius: var(--radius-lg);
   border: 1px solid var(--glass-border-strong);
   background: var(--glass-bg-strong);
-  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   overflow: hidden;
   user-select: none;
   touch-action: none;
@@ -1213,24 +1208,6 @@ html[data-theme="light"] .dots-month-card { background: rgba(255, 255, 255, 0.68
 }
 
 /* ==========================================================================
-   Savings Jar & Finance
-   ========================================================================== */
-.jar-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-@keyframes waveSlide {
-  from { transform: translateX(0); }
-  to { transform: translateX(-80px); }
-}
-
-.jar-wave-1 { animation: waveSlide 5.5s linear infinite; }
-.jar-wave-2 { animation: waveSlide 8s linear infinite reverse; }
-
-/* ==========================================================================
    Content Pipeline
    ========================================================================== */
 .pipeline-board {
@@ -1280,7 +1257,6 @@ html[data-theme="light"] .pipeline-col { background: rgba(255, 255, 255, 0.65); 
   position: absolute;
   inset: 0;
   background: rgba(0, 3, 10, 0.74);
-  backdrop-filter: blur(6px);
 }
 
 .modal-card {
@@ -1301,7 +1277,6 @@ html[data-theme="light"] .pipeline-col { background: rgba(255, 255, 255, 0.65); 
   inset: 0;
   z-index: 200;
   background: rgba(0, 0, 0, 0.92);
-  backdrop-filter: blur(22px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1390,13 +1365,12 @@ html[data-theme="light"] .pipeline-col { background: rgba(255, 255, 255, 0.65); 
 .toast {
   background: rgba(6, 16, 38, 0.92);
   border: 1px solid rgba(128, 168, 240, 0.34);
-  backdrop-filter: blur(14px);
   color: #f3f7ff;
   padding: 11px 16px;
   border-radius: 14px;
   font-size: 0.88rem;
   font-weight: 600;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
   animation: pageReveal 240ms var(--ease-spring);
 }
 
@@ -1464,7 +1438,6 @@ html[data-theme="light"] .pipeline-col { background: rgba(255, 255, 255, 0.65); 
     inset: 0;
     z-index: 90;
     background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(4px);
   }
 
   .main-content {
@@ -1515,3 +1488,10 @@ html[data-theme="light"] .pipeline-col { background: rgba(255, 255, 255, 0.65); 
   .toast-container { bottom: 82px; left: 14px; right: 14px; }
   .vision-controls { opacity: 1; }
 }
+
+/* Splash (web, before app ready) */
+#splash{position:fixed;inset:0;z-index:10000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s ease}
+#splash.hide{opacity:0;pointer-events:none}
+#splash img{width:112px;height:112px;border-radius:28px;animation:splashIn .5s ease both}
+#splash .splash-name{font-weight:800;font-size:1.3rem;color:#f1f5fb}
+@keyframes splashIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}

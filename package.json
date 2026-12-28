@@ -16,7 +16,8 @@
     "@capacitor/haptics": "^6.0.1",
     "@capacitor/local-notifications": "^6.1.0",
     "@capacitor/status-bar": "^6.0.1",
-    "@fontsource/vazirmatn": "^5.1.0"
+    "@fontsource/vazirmatn": "^5.1.0",
+    "@capacitor/splash-screen": "^6.0.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2",

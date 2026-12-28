@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-time="night">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>بجنگ | پلنر شخصی فرزاد</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+  </head>
+  <body>
+    <!-- Dynamic time-of-day atmospheric backdrop -->
+    <div id="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+      <div class="ambient-stars"></div>
+    </div>
+
+    <!-- Confetti overlay -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- App Shell -->
+    <div id="app" class="app-shell">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-topbar glass-panel">
+        <button id="btn-open-drawer" class="icon-btn" aria-label="باز کردن منو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h12"/></svg>
+        </button>
+        <div class="mobile-brand">
+          <span class="word-pill-mini" id="topbar-word">بجنگ</span>
+          <span class="mobile-page-title" id="topbar-title">امروز</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-quick-theme" class="icon-btn" aria-label="تغییر حالت شب و روز" title="حالت شب / روز">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Drawer backdrop for mobile -->
+      <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+      <!-- Sidebar (RTL Right) -->
+      <aside id="sidebar" class="sidebar glass-panel">
+        <div class="sidebar-header">
+          <div class="brand-emblem">
+            <img src="./icon-192.png" alt="آیکون بجنگ" class="brand-logo" />
+            <div>
+              <div class="brand-name" id="sidebar-user-name">فرزاد</div>
+              <div class="brand-sub" id="sidebar-years">۱۴۰۵ – ۱۴۰۶</div>
+            </div>
+          </div>
+          <div class="word-badge" id="sidebar-word">بجنگ</div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebar-nav" aria-label="منوی اصلی"></nav>
+
+        <div class="sidebar-footer">
+          <div class="offline-pill">
+            <span class="status-dot"></span>
+            <span>ذخیره آفلاین فعال</span>
+          </div>
+          <button id="btn-sidebar-theme" class="btn-ghost-sm" title="تغییر تم">
+            <span>حالت شب / روز</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Page Viewport -->
+      <main id="main-content" class="main-content">
+        <div id="page-container" class="page-container"></div>
+      </main>
+
+      <!-- Mobile Bottom Navigation (Quick Access to Top 5) -->
+      <nav id="mobile-bottom-nav" class="mobile-bottom-nav glass-panel" aria-label="دسترسی سریع"></nav>
+    </div>
+
+    <!-- Modal Root -->
+    <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-card glass-panel" id="modal-card"></div>
+    </div>
+
+    <!-- PIN Lock Overlay -->
+    <div id="pin-overlay" class="pin-overlay hidden">
+      <div class="pin-card glass-panel">
+        <div class="pin-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <h2 id="pin-title">ورود به بخش محافظت‌شده</h2>
+        <p class="muted-text" id="pin-subtitle">رمز ۴ رقمی خود را وارد کنید</p>
+        <div class="pin-dots" id="pin-dots">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="pin-error" id="pin-error"></div>
+        <div class="pin-keypad" id="pin-keypad"></div>
+        <button id="pin-cancel-btn" class="btn-ghost-sm hidden" style="margin-top:12px;">بازگشت</button>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "farzad-bejang-life-planner",
+  "version": "1.0.0",
+  "description": "پلنر شخصی و آفلاین فرزاد — شعار سال: بجنگ (۱۴۰۵ و ۱۴۰۶)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "android:setup": "node scripts/setup-android.mjs",
+    "android:sync": "npm run build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/haptics": "^6.0.1",
+    "@capacitor/local-notifications": "^6.1.0",
+    "@capacitor/status-bar": "^6.0.1",
+    "@fontsource/vazirmatn": "^5.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "vite": "^5.4.10"
+  }
+}

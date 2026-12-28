@@ -1,0 +1,49 @@
+name: Bootstrap unzip
+on:
+  push:
+    branches: [main]
+    paths: ["*.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract archive to repo root
+        run: |
+          set -eux
+          ls -la
+          ZIP=$(ls *.zip | head -n1)
+          mkdir -p /tmp/extract
+          unzip -o "$ZIP" -d /tmp/extract
+          find /tmp/extract -maxdepth 3 -print | head -n 200
+          SRC=/tmp/extract
+          if [ ! -f "$SRC/package.json" ]; then
+            COUNT=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d | wc -l)
+            if [ "$COUNT" = "1" ]; then
+              CAND=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d)
+              if [ -f "$CAND/package.json" ]; then SRC="$CAND"; fi
+            fi
+          fi
+          echo "SRC=$SRC"
+          rm -rf "$SRC/.git" "$SRC/__MACOSX"
+          rm -f "$ZIP"
+          cp -a "$SRC"/. ./
+          ls -la
+          test -f package.json
+          test -f index.html
+          test -f .github/workflows/build-apk.yml
+          cp .github/workflows/build-apk.yml build-apk.yml.txt
+          rm -f .github/workflows/build-apk.yml
+          git config user.name "farzaddarrodi-spec"
+          git config user.email "farzaddarrodi-spec@users.noreply.github.com"
+          git checkout --orphan initial
+          git add -A
+          git status --short
+          git commit -m "Initial commit: پلنر بجنگ v2"
+          git push --force origin initial:main

@@ -2,72 +2,59 @@ name: Build Farzad Planner Android APK
 
 on:
   push:
-    branches: [main, master]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
-  build-android:
+  build-apk:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Install dependencies
-        # package-lock.json در ریپو نیست؛ npm install استفاده می‌شود
-        run: npm install --no-audit --no-fund
-
-      - name: Build web app
-        run: npm run build
-
-      - name: Setup Java 17
+      - name: Setup Java 17 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Accept Android SDK licenses
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+      - name: Install dependencies
+        run: npm install
 
-      - name: Cache Gradle
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
+      - name: Build web bundle (with offline Vazirmatn font)
+        run: npm run build
 
-      - name: Generate Android platform (if missing) and patch
+      - name: Add Android platform
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
-          npx cap sync android
-          node scripts/setup-android.mjs
 
-      - name: Build debug APK
+      - name: Apply custom icons, RTL and notification permissions
+        run: node scripts/setup-android.mjs
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Build Android APK (Debug - Ready to Install)
+        working-directory: android
         run: |
-          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --no-daemon
 
-      - name: Rename APK
+      - name: Copy & Rename APK
         run: |
-          mkdir -p output
-          APK=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
-          echo "Found APK: $APK"
-          cp "$APK" "output/Farzad-Bejang-Planner-v2.apk"
-          ls -lh output/
+          cp android/app/build/outputs/apk/debug/app-debug.apk Farzad-Bejang-Planner.apk
 
-      - name: Upload APK artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Farzad-Bejang-Planner-APK
-          path: output/Farzad-Bejang-Planner-v2.apk
-          retention-days: 90
+          path: Farzad-Bejang-Planner.apk
+          retention-days: 30

@@ -49,7 +49,7 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
-          node scripts/patch-android.js
+          node scripts/setup-android.mjs
 
       - name: Build debug APK
         run: |
